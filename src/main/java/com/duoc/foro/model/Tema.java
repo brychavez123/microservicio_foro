@@ -1,8 +1,12 @@
 package com.duoc.foro.model;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -52,6 +56,15 @@ public class Tema {
     @ManyToOne(optional = false)
     @JoinColumn(name = "CATEGORIA_ID", nullable = false)
     private Categoria categoria;
+
+    @Column(name = "VISTAS", nullable = false)
+    private long vistas;
+
+    /** Ids de los usuarios que marcaron "me gusta" (tabla TEMA_LIKE). */
+    @ElementCollection
+    @CollectionTable(name = "TEMA_LIKE", joinColumns = @JoinColumn(name = "TEMA_ID"))
+    @Column(name = "USUARIO_ID")
+    private Set<Long> likes = new HashSet<>();
 
     @PrePersist
     void prePersist() {

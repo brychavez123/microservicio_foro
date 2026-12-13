@@ -874,6 +874,216 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Exp3 · Nuevos endpoints (local)",
+      "description": "Endpoints agregados para que el FrontEnd Angular consuma ms-foro.",
+      "item": [
+        {
+          "name": "Estadísticas de la portada (público)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/estadisticas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            },
+            "description": "Temas activos, comentarios activos y miembros.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar vista de un tema (público)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/temas/1/vistas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "temas",
+                "1",
+                "vistas"
+              ]
+            },
+            "description": "Suma 1 al contador de vistas.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me gusta / quitar me gusta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/temas/1/like",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "temas",
+                "1",
+                "like"
+              ]
+            },
+            "description": "Alterna el me gusta del usuario autenticado.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "diego@foro.cl",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Diego123!",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Comentarios de un tema como MODERADOR (incluye baneados)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/temas/3/comentarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "temas",
+                "3",
+                "comentarios"
+              ]
+            },
+            "description": "ADMIN y MODERADOR ven también los comentarios baneados.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "moderador@foro.cl",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Modera123!",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear categoría con icono y color (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/categorias",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "categorias"
+              ]
+            },
+            "description": "icono = clase de Bootstrap Icons, color = #RRGGBB.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin@foro.cl",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin123!",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Fotografía\",\n  \"descripcion\": \"Cámaras, edición y paisajes\",\n  \"icono\": \"bi-camera\",\n  \"color\": \"#14B8A6\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }

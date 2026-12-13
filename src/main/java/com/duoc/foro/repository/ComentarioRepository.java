@@ -15,7 +15,11 @@ public interface ComentarioRepository extends JpaRepository<Comentario, Long> {
 
     List<Comentario> findByEstadoOrderByFechaDesc(EstadoPublicacion estado);
 
+    List<Comentario> findByTemaIdOrderByFechaAsc(Long temaId);
+
     long countByTemaIdAndEstado(Long temaId, EstadoPublicacion estado);
+
+    long countByEstado(EstadoPublicacion estado);
 
     void deleteByTemaId(Long temaId);
 }

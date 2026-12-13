@@ -6,6 +6,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.duoc.foro.dto.EstadisticasResponse;
 import com.duoc.foro.dto.TemaRequest;
 import com.duoc.foro.dto.TemaResponse;
 import com.duoc.foro.exception.ConflictoException;
@@ -101,6 +102,37 @@ public class TemaService {
         comentarioRepository.deleteByTemaId(id);
         temaRepository.delete(tema);
         log.info("Tema eliminado: id={} (junto a sus comentarios)", id);
+    }
+
+    /** Público: suma una vista al abrir el tema. */
+    @Transactional
+    public TemaResponse registrarVista(Long id, Authentication auth) {
+        Tema tema = buscarVisible(id, auth);
+        tema.setVistas(tema.getVistas() + 1);
+        return aRespuesta(temaRepository.save(tema));
+    }
+
+    /** Usuario autenticado: marca o desmarca "me gusta" (toggle). */
+    @Transactional
+    public TemaResponse alternarLike(Long id, Authentication auth) {
+        Tema tema = buscarVisible(id, auth);
+        if (tema.getEstado() == EstadoPublicacion.BANEADO) {
+            throw new ConflictoException("No se puede dar me gusta a un tema baneado");
+        }
+        Long usuarioId = usuarioActual.obtener(auth).getId();
+        if (!tema.getLikes().remove(usuarioId)) {
+            tema.getLikes().add(usuarioId);
+        }
+        log.info("Me gusta actualizado: tema={}, usuario={}, total={}", id, usuarioId, tema.getLikes().size());
+        return aRespuesta(temaRepository.save(tema));
+    }
+
+    @Transactional(readOnly = true)
+    public EstadisticasResponse estadisticas() {
+        return new EstadisticasResponse(
+                temaRepository.countByEstado(EstadoPublicacion.ACTIVO),
+                comentarioRepository.countByEstado(EstadoPublicacion.ACTIVO),
+                usuarioRepository.count());
     }
 
     Tema buscarPorId(Long id) {

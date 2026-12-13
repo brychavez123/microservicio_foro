@@ -21,6 +21,8 @@ public interface TemaRepository extends JpaRepository<Tema, Long> {
 
     boolean existsByCategoriaId(Long categoriaId);
 
+    long countByEstado(EstadoPublicacion estado);
+
     /** Búsqueda por texto en título o contenido, sin distinguir mayúsculas. */
     @Query("""
             select t from Tema t

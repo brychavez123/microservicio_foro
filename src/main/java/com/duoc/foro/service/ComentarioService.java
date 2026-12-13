@@ -31,8 +31,11 @@ public class ComentarioService {
     @Transactional(readOnly = true)
     public List<ComentarioResponse> listarPorTema(Long temaId, Authentication auth) {
         temaService.buscarVisible(temaId, auth);
-        return comentarioRepository.findByTemaIdAndEstadoOrderByFechaAsc(temaId, EstadoPublicacion.ACTIVO).stream()
-                .map(ComentarioResponse::from).toList();
+        // ADMIN y MODERADOR ven también los comentarios baneados para poder desbanearlos
+        List<Comentario> comentarios = usuarioActual.puedeModerar(auth)
+                ? comentarioRepository.findByTemaIdOrderByFechaAsc(temaId)
+                : comentarioRepository.findByTemaIdAndEstadoOrderByFechaAsc(temaId, EstadoPublicacion.ACTIVO);
+        return comentarios.stream().map(ComentarioResponse::from).toList();
     }
 
     /** Un comentario baneado solo lo pueden ver ADMIN y MODERADOR. */

@@ -32,6 +32,7 @@ ROL 1───* USUARIO 1───* TEMA *───1 CATEGORIA
               └──*  COMENTARIO *──┘
 ```
 `TEMA` y `COMENTARIO` tienen un `ESTADO` (`ACTIVO` o `BANEADO`) y un `MOTIVO_BANEO`.
+`TEMA` guarda además `VISTAS`; la tabla `TEMA_LIKE (TEMA_ID, USUARIO_ID)` registra los "me gusta" y `CATEGORIA` tiene `ICONO` y `COLOR`.
 
 ## Roles
 | Rol | Privilegios |
@@ -43,7 +44,10 @@ ROL 1───* USUARIO 1───* TEMA *───1 CATEGORIA
 
 ## Base de datos
 1. Ejecuta primero `db/01_usuarios.sql` del repositorio ms-usuarios.
-2. Después ejecuta [`db/02_foro.sql`](db/02_foro.sql). Crea 6 categorías (Tecnología, Videojuegos, Deportes, Música, Cine y Series, Educación), 5 temas y 5 comentarios (en cada caso con uno baneado de ejemplo).
+2. Después ejecuta [`db/02_foro.sql`](db/02_foro.sql). Crea 6 categorías (Tecnología, Videojuegos, Deportes, Música, Cine y Series, Educación), 5 temas y 5 comentarios (en cada caso con uno baneado de ejemplo), vistas y "me gusta".
+
+> **¿Ya tenías la BD de la Experiencia 2?** Ejecuta `db/01b_migracion_exp3.sql` (ms-usuarios) y luego
+> [`db/02b_migracion_exp3.sql`](db/02b_migracion_exp3.sql): agrega icono y color a las categorías, el contador de vistas y la tabla `TEMA_LIKE` sin borrar datos.
 
 ## Configuración y ejecución
 1. Descomprime el Wallet en la raíz del proyecto (ej. `Wallet_foro/`).
@@ -76,11 +80,18 @@ Autenticación: **Basic Auth** (usuario = email).
 | GET | `/api/temas/usuario/{id}` | Público |
 | POST | `/api/temas` | Autenticado (el autor es el usuario logueado) |
 | PUT / DELETE | `/api/temas/{id}` | Autor / ADMIN |
+| POST | `/api/temas/{id}/vistas` | Público (suma una vista) |
+| PUT | `/api/temas/{id}/like` | Autenticado (marca o quita "me gusta") |
+
+### Estadísticas
+| Método | Endpoint | Acceso |
+|--------|----------|--------|
+| GET | `/api/estadisticas` | Público (temas activos, comentarios activos y miembros) |
 
 ### Comentarios
 | Método | Endpoint | Acceso |
 |--------|----------|--------|
-| GET | `/api/temas/{id}/comentarios` | Público |
+| GET | `/api/temas/{id}/comentarios` | Público (MODERADOR y ADMIN ven también los baneados) |
 | POST | `/api/temas/{id}/comentarios` | Autenticado |
 | GET | `/api/comentarios/{id}` | Público |
 | PUT / DELETE | `/api/comentarios/{id}` | Autor / ADMIN |

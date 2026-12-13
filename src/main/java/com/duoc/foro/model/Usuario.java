@@ -1,5 +1,7 @@
 package com.duoc.foro.model;
 
+import java.time.LocalDate;
+
 import org.hibernate.annotations.Immutable;
 
 import jakarta.persistence.Column;
@@ -38,4 +40,13 @@ public class Usuario {
     @ManyToOne
     @JoinColumn(name = "ROL_ID")
     private Rol rol;
+
+    @Column(name = "FECHA_REGISTRO")
+    private LocalDate fechaRegistro;
+
+    @Column(name = "BIO")
+    private String bio;
+
+    @Column(name = "COLOR")
+    private String color;
 }

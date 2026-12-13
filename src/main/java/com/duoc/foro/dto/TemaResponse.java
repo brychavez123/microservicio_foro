@@ -1,6 +1,8 @@
 package com.duoc.foro.dto;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import com.duoc.foro.model.EstadoPublicacion;
 import com.duoc.foro.model.Tema;
@@ -18,7 +20,12 @@ public record TemaResponse(
         String categoria,
         Long autorId,
         String autor,
-        long totalComentarios) {
+        long totalComentarios,
+        long vistas,
+        List<Long> likes,
+        String autorColor,
+        String autorBio,
+        LocalDate autorFechaRegistro) {
 
     public static TemaResponse from(Tema tema, long totalComentarios) {
         return new TemaResponse(
@@ -32,6 +39,11 @@ public record TemaResponse(
                 tema.getCategoria().getNombre(),
                 tema.getUsuario().getId(),
                 tema.getUsuario().getNombre(),
-                totalComentarios);
+                totalComentarios,
+                tema.getVistas(),
+                tema.getLikes().stream().sorted().toList(),
+                tema.getUsuario().getColor(),
+                tema.getUsuario().getBio(),
+                tema.getUsuario().getFechaRegistro());
     }
 }
