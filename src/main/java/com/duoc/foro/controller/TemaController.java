@@ -81,7 +81,19 @@ public class TemaController {
         return ResponseEntity.ok(new MensajeResponse("Tema con id " + id + " eliminado correctamente"));
     }
 
-    /** Público: comentarios activos de un tema. */
+    /** Público: registra una vista del tema. */
+    @PostMapping("/{id}/vistas")
+    public ResponseEntity<TemaResponse> registrarVista(@PathVariable Long id, Authentication auth) {
+        return ResponseEntity.ok(temaService.registrarVista(id, auth));
+    }
+
+    /** Usuario autenticado: marca o quita "me gusta". */
+    @PutMapping("/{id}/like")
+    public ResponseEntity<TemaResponse> alternarLike(@PathVariable Long id, Authentication auth) {
+        return ResponseEntity.ok(temaService.alternarLike(id, auth));
+    }
+
+    /** Público: comentarios activos de un tema (ADMIN y MODERADOR ven también los baneados). */
     @GetMapping("/{id}/comentarios")
     public ResponseEntity<List<ComentarioResponse>> comentarios(@PathVariable Long id, Authentication auth) {
         return ResponseEntity.ok(comentarioService.listarPorTema(id, auth));

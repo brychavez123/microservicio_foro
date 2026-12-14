@@ -48,6 +48,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/categorias/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/categorias/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/categorias/**").hasRole("ADMIN")
+                        // Contador de vistas y estadísticas públicas
+                        .requestMatchers(HttpMethod.POST, "/api/temas/*/vistas").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/estadisticas").permitAll()
                         // Lectura pública
                         .requestMatchers(HttpMethod.GET, "/api/categorias/**", "/api/temas/**", "/api/comentarios/**")
                         .permitAll()

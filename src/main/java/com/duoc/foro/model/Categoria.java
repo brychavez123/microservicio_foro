@@ -27,4 +27,12 @@ public class Categoria {
 
     @Column(name = "DESCRIPCION", length = 255)
     private String descripcion;
+
+    /** Clase de Bootstrap Icons (ej: bi-cpu). */
+    @Column(name = "ICONO", length = 50)
+    private String icono;
+
+    /** Color de la categoría en formato #RRGGBB. */
+    @Column(name = "COLOR", length = 20)
+    private String color;
 }

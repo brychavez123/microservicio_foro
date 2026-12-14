@@ -23,6 +23,9 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class CategoriaService {
 
+    static final String ICONO_POR_DEFECTO = "bi-chat-dots";
+    static final String COLOR_POR_DEFECTO = "#5B4BDB";
+
     private final CategoriaRepository categoriaRepository;
     private final TemaRepository temaRepository;
 
@@ -49,6 +52,8 @@ public class CategoriaService {
         Categoria categoria = new Categoria();
         categoria.setNombre(request.nombre().trim());
         categoria.setDescripcion(request.descripcion());
+        categoria.setIcono(request.icono() != null ? request.icono() : ICONO_POR_DEFECTO);
+        categoria.setColor(request.color() != null ? request.color() : COLOR_POR_DEFECTO);
         Categoria guardada = categoriaRepository.save(categoria);
         log.info("Categoría creada: id={}, nombre={}", guardada.getId(), guardada.getNombre());
         return CategoriaResponse.from(guardada);
@@ -64,6 +69,8 @@ public class CategoriaService {
         }
         categoria.setNombre(nuevoNombre);
         categoria.setDescripcion(request.descripcion());
+        categoria.setIcono(request.icono() != null ? request.icono() : ICONO_POR_DEFECTO);
+        categoria.setColor(request.color() != null ? request.color() : COLOR_POR_DEFECTO);
         log.info("Categoría actualizada: id={}", id);
         return CategoriaResponse.from(categoriaRepository.save(categoria));
     }

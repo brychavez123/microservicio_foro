@@ -15,7 +15,9 @@ public record ComentarioResponse(
         String motivoBaneo,
         Long temaId,
         Long autorId,
-        String autor) {
+        String autor,
+        String autorColor,
+        String autorRol) {
 
     public static ComentarioResponse from(Comentario comentario) {
         return new ComentarioResponse(
@@ -26,6 +28,8 @@ public record ComentarioResponse(
                 comentario.getMotivoBaneo(),
                 comentario.getTema().getId(),
                 comentario.getUsuario().getId(),
-                comentario.getUsuario().getNombre());
+                comentario.getUsuario().getNombre(),
+                comentario.getUsuario().getColor(),
+                comentario.getUsuario().getRol() != null ? comentario.getUsuario().getRol().getNombre() : null);
     }
 }
